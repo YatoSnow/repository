@@ -1,0 +1,25 @@
+model,metric,value,notes
+NMF,vectorization,TF-IDF,unigrams+bigrams
+NMF,max_features,10000,vocabulary size
+NMF,min_df,10,remove rare terms
+NMF,max_df,0.9,remove overly common terms
+NMF,n_components,12,number of topics
+NMF,init,nndsvda,topic modeling initialization
+NMF,max_iter,400,convergence setting
+NMF,alpha_W,0.0,no regularization
+NMF,alpha_H,0.0,no regularization
+NMF,l1_ratio,0.0,no sparsity penalty
+NMF,random_state,42,reproducibility
+NMF,train_documents,175384,train split size
+NMF,test_documents,43846,test split size
+NMF,topic_stability,High,identical top-5 topic rankings train vs test
+NMF,interpretability,High,clear semantic separation
+NMF,training_time,Fast,significantly faster than LDA
+LDA,vectorization,TF-IDF,used for consistency
+LDA,n_components,12,baseline comparison
+LDA,max_iter,20,limited due to runtime
+LDA,learning_method,batch,stable baseline
+LDA,random_state,42,reproducibility
+LDA,perplexity,6292.02,training perplexity
+LDA,training_time,9+ minutes,computationally expensive
+Final_Model,selected_model,NMF,best tradeoff of speed stability and interpretability
